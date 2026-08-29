@@ -1,0 +1,26 @@
+[
+  {
+    "name": "GitHub",
+    "url": "https://github.com/ccizm",
+    "title": "GitHub",
+    "icon": "ri-github-fill"
+  },
+  {
+    "name": "CNB",
+    "url": "https://cnb.cool/yanzhiming",
+    "title": "CNB",
+    "logo": "/cnb/Symbol-Color.svg"
+  },
+  {
+    "name": "Flatpak",
+    "url": "https://flatpak.cn",
+    "title": "Flatpak",
+    "logo": "/flatpakcn/favicon.svg"
+  },
+  {
+    "name": "文件",
+    "url": "javascript:void(0)",
+    "title": "文件",
+    "icon": "ri-folder-3-fill"
+  }
+]
