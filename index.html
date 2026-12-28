@@ -14,6 +14,17 @@
   <meta property="og:type" content="网站" />
   <meta property="og:site_name" content="闫芝明 - YAN ZHIMING" />
   <link rel="shortcut icon" href="/favicon.png" type="image/x-icon" />
+  <script>
+    // 明暗模式跟随系统（与 flatpak.cn 一致），内联执行避免闪烁
+    (function () {
+      var preferredDark = window.matchMedia('(prefers-color-scheme: dark)');
+      var applyTheme = function (e) {
+        document.documentElement.dataset.bsTheme = e.matches ? 'dark' : 'light';
+      };
+      applyTheme(preferredDark);
+      preferredDark.addEventListener('change', applyTheme);
+    })();
+  </script>
 </head>
 
 <body>

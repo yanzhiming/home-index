@@ -1,133 +1,272 @@
-.page,
-body,
-.weui-footer {
-  background-color: var(--weui-BG-0);
+/* ============================================================
+   闫芝明个人主页 — FlatpakCN 风格主题
+   设计 token 与 flatpak.cn（Bootstrap 6 token 体系）保持一致：
+   暖纸色画布、砖红品牌色、全站 4px 直角、明暗模式跟随系统。
+   ============================================================ */
+
+:root {
+  --fp-brand: #a44935;
+  --fp-brand-hover: #8f3e2d;
+  --fp-accent-rgb: 164, 73, 53;
+  --fp-canvas-rgb: 248, 243, 232;
+  --fp-canvas: rgb(var(--fp-canvas-rgb));
+  --fp-surface-rgb: 252, 248, 240;
+  --fp-surface: rgb(var(--fp-surface-rgb));
+  --fp-ink-rgb: 48, 40, 34;
+  --fp-ink: rgb(var(--fp-ink-rgb));
+  --fp-muted: #6d6053;
+  --fp-border: #dcd1c0;
+  --fp-guide: #e9dfcf;
+  --fp-rule: #c8baa6;
+  --fp-tint: #efe5d7;
+  --fp-pressed: #e7d7c4;
+  --fp-selection: #e2ccb0;
+  --fp-accent: color-mix(in srgb, rgb(var(--fp-accent-rgb)) 72%, #38271f);
+  --fp-sheet-shadow: 0 10px 28px #30282225;
+  --fp-panel-radius: 4px;
+  --fp-control-radius: 4px;
+  --fp-overhang: clamp(7px, 1vw, 12px);
+  --fp-motion: 140ms ease;
+}
+
+[data-bs-theme='dark'] {
+  --fp-canvas-rgb: 48, 40, 34;
+  --fp-surface-rgb: 55, 46, 38;
+  --fp-ink-rgb: 248, 243, 232;
+  --fp-muted: #cbbbaa;
+  --fp-border: #514336;
+  --fp-guide: #43372d;
+  --fp-rule: #72604d;
+  --fp-tint: #49382c;
+  --fp-pressed: #594336;
+  --fp-selection: #594536;
+  --fp-accent: color-mix(in srgb, rgb(var(--fp-accent-rgb)) 30%, #f3d7bc);
+  --fp-sheet-shadow: 0 12px 30px #140e0b66;
+}
+
+/* ===== 基础 ===== */
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: var(--fp-ink);
+  background-color: var(--fp-canvas);
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--fp-motion), color var(--fp-motion);
+}
+
+::selection {
+  color: var(--fp-ink);
+  background: var(--fp-selection);
+}
+
+a {
+  color: var(--fp-accent);
+  text-decoration: none;
+}
+
+/* ===== 页面主体：沿用旧版布局（头像在上三分之一处居中） ===== */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30vh var(--fp-gutter, 1.125rem) 0;
 }
 
 .page__hd {
-  padding: 0 40px;
   text-align: center;
 }
 
 .page__me {
   width: 88px;
   height: 88px;
-  margin: 0 auto;
-  margin-top: 30vh;
+  margin-inline: auto;
   margin-bottom: 20px;
   display: block;
   background-size: 100%;
-  border-radius: 18px;
+  border: 1px solid var(--fp-border);
+  border-radius: var(--fp-panel-radius);
+  box-shadow: var(--fp-sheet-shadow);
+  transition: border-color var(--fp-motion);
 }
 
 .page__title {
-  font-size: 20px;
-  font-weight: 400;
-  color: var(--weui-FG-0);
+  margin: 0;
+  color: var(--fp-ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
 }
 
 .page__desc {
-  margin-top: 4px;
-  color: var(--weui-FG-1);
-  font-size: 14px;
+  margin: var(--fp-space-1, 0.5rem) 0 0;
+  color: var(--fp-muted);
+  font-size: 0.9375rem;
 }
 
+/* ===== 组合按钮组：flatpak.cn 格线风格（直角 + 四边线角落向外延伸） ===== */
 .button-sp-area {
-  margin: 15px auto;
-  padding: 15px;
+  margin-top: 1.25rem;
   text-align: center;
 }
 
-.button-sp-area .weui-btn {
-  height: 32px;
-  padding: 0 10px;
-  font-size: 16px;
+.fp-btn-group {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  background: var(--fp-surface);
+}
+
+/* 可延伸格线（lattice）：四条边线在四角处向外伸出 overhang 一段 */
+.fp-btn-group::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--fp-overhang));
+  padding: var(--fp-overhang);
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--fp-rule), var(--fp-rule)) center top / 100% 1px,
+    linear-gradient(var(--fp-rule), var(--fp-rule)) center bottom / 100% 1px,
+    linear-gradient(var(--fp-rule), var(--fp-rule)) left center / 1px 100%,
+    linear-gradient(var(--fp-rule), var(--fp-rule)) right center / 1px 100%;
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-size:
+    calc(100% + 2 * var(--fp-overhang)) 1px,
+    calc(100% + 2 * var(--fp-overhang)) 1px,
+    1px calc(100% + 2 * var(--fp-overhang)),
+    1px calc(100% + 2 * var(--fp-overhang));
+}
+
+.fp-link-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  vertical-align: middle;
+  width: 2.75rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--fp-muted);
+  background: transparent;
+  font-size: 1.125rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--fp-motion), color var(--fp-motion);
 }
 
-.button-sp-area .weui-btn img {
-  width: 16px;
-  height: 16px;
+.fp-link-btn img,
+.fp-link-btn i {
+  width: 1.125rem;
+  height: 1.125rem;
+  font-size: 1.125rem;
+  display: block;
 }
 
-.button-sp-area .weui-btn + .weui-btn {
-  margin-left: 8px;
+.fp-link-btn + .fp-link-btn {
+  border-inline-start: 1px solid var(--fp-border);
 }
 
-.weui-footer__link {
-  display: -webkit-inline-box;
-  display: -webkit-inline-flex;
-  display: inline-flex;
-  vertical-align: bottom;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
+.fp-link-btn:hover {
+  background: var(--fp-tint);
+  color: var(--fp-accent);
+}
+
+.fp-link-btn:active {
+  background: var(--fp-pressed);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--fp-ink) 16%, transparent);
+}
+
+.fp-link-btn:focus-visible {
+  outline: 2px solid var(--fp-accent);
+  outline-offset: 2px;
+}
+
+/* ===== 页脚：fp-footer 风格（画布底 + 上边线 + 备案链接） ===== */
+.fp-footer {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  color: var(--fp-ink);
+  background-color: var(--fp-canvas);
+  border-top: 1px solid var(--fp-border);
+}
+
+.fp-footer__inner {
+  width: min(80rem, calc(100% - 2 * clamp(1.125rem, 4.8vw, 4.5rem)));
+  margin-inline: auto;
+  padding-block: 0.75rem;
+}
+
+.fp-footer__links {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin: 0;
 }
 
-.weui-footer__link img {
-  margin-right: 2px;
+.fp-footer__text {
+  margin: 0.25rem 0 0;
+  color: var(--fp-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.fp-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-block: 0.1875rem;
+  color: var(--fp-muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.fp-footer__link img {
   width: 16px;
   height: 16px;
 }
 
-.weui-half-screen-dialog {
-  -webkit-transition: -webkit-transform .3s;
-  transition: -webkit-transform .3s;
-  transition: transform .3s;
-  transition: transform .3s, -webkit-transform .3s;
-  -webkit-transform: translateY(100%);
-  transform: translateY(100%)
+.fp-footer__link:hover {
+  color: var(--fp-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 
-.weui-half-screen-dialog_show {
-  -webkit-transform: translateY(0);
-  transform: translateY(0)
+.fp-footer__link:focus-visible {
+  outline: 2px solid var(--fp-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-.weui-half-screen-dialog__hd__main .weui-navbar::after {
-  border: none;
+/* ===== 小屏适配 ===== */
+@media (max-width: 575.98px) {
+  .page {
+    padding-top: 24vh;
+  }
+
+  .fp-footer__links {
+    justify-content: flex-start;
+  }
+
+  .fp-footer__text {
+    text-align: start;
+  }
 }
 
-.weui-half-screen-dialog__hd__main .weui-navbar__item {
-  padding: 0;
-}
-
-.weui-half-screen-dialog__hd__main .weui-navbar__item::after {
-  border: none;
-}
-
-.weui-half-screen-dialog__hd__main .weui-navbar__item.weui-bar__item_on {
-  background-color: transparent;
-}
-
-.weui-half-screen-dialog__hd__main .weui-navbar__item:active {
-  border-radius: 6px;
-}
-
-.weui-half-screen-dialog__hd__main .weui-navbar__item .weui-half-screen-dialog__title {
-  padding: 6px 0 3px 0;
-}
-
-.weui-half-screen-dialog__hd__main .weui-navbar__item.weui-bar__item_on .weui-half-screen-dialog__title {
-  width: 50%;
-  margin: auto;
-  color: #1AAD19;
-  color: var(--weui-BRAND);
-  border-bottom: 3px solid #1AAD19;
-  border-bottom: 3px solid var(--weui-BRAND);
-}
-
-
-.weui-bottom-fixed-opr-page.weui-half-screen-dialog .weui-half-screen-dialog__bd {
-  padding: 0;
-}
-
-@media (min-width: 768px) {
-  .weui-bottom-fixed-opr-page.weui-half-screen-dialog {
-      width: 768px;
-      left: calc((100% - 768px) / 2);
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fp-motion: 0ms;
   }
 }

@@ -1,7 +1,7 @@
 [
   {
     "name": "GitHub",
-    "url": "https://github.com/ccizm",
+    "url": "https://github.com/yanzhiming",
     "title": "GitHub",
     "icon": "ri-github-fill"
   },
@@ -13,14 +13,14 @@
   },
   {
     "name": "Flatpak",
-    "url": "https://flatpak.cn",
+    "url": "https://cnb.cool/FlatpakCN",
     "title": "Flatpak",
     "logo": "/flatpakcn/favicon.svg"
   },
   {
-    "name": "文件",
-    "url": "javascript:void(0)",
-    "title": "文件",
-    "icon": "ri-folder-3-fill"
+    "name": "邮箱",
+    "url": "mailto:yan@zhiming.xyz",
+    "title": "邮箱",
+    "icon": "ri-mail-fill"
   }
 ]
